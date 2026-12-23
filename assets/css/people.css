@@ -1,0 +1,18 @@
+/* Leadership page: one small rectangular box per person, three to a row. People come from src/people.json. */
+.pp{padding:calc(var(--hd) + clamp(28px,3vw,48px)) 0 clamp(56px,6vw,96px)}
+.pp h1{font-size:clamp(28px,2.3vw,36px);letter-spacing:-.024em;margin:0 0 22px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1180px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr)}}
+.pr{background:var(--bg-2);border-radius:4px;padding:18px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.pr-h{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;margin-bottom:14px}
+.pr-h img{width:96px;height:120px;object-fit:cover;border-radius:2px}
+.pr-h>div{display:flex;flex-direction:column}
+.pr h2{font:500 20px/1.2 var(--d);letter-spacing:-.014em;margin:0 0 3px;color:var(--ink)}
+.pr p{margin:0}.pr-h p{font-size:15px}
+.pr h3{font:500 14px/1.4 var(--f);letter-spacing:0;color:var(--ink);margin:12px 0 3px}
+.pr ul{list-style:none;margin:0;padding:0}.pr li{padding:1px 0}
+/* profile links: icon only, the name is read out and shown on hover */
+.pr-l{display:flex;gap:6px;margin-top:auto}
+.pr-l .bb{--h:34px;--t:34px;width:34px;padding:0;gap:0;border-radius:4px}.pr-l .bb::before{border-radius:0;background:none}
+.pr-l .bb b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
