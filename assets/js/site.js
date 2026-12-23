@@ -5,7 +5,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* header: solid background after scrolling, hides while scrolling down */
 const hd=$('.hd');let ly=scrollY;
-const onScroll=()=>{const y=scrollY,dy=y-ly;ly=y;if(!hd)return;hd.classList.toggle('sc',y>30);
+const onScroll=()=>{const y=scrollY,dy=y-ly;ly=y;if(!hd)return;
   const menuOpen=D.body.classList.contains('menu-open')||$('.has-dd.open');
   if(dy>6&&y>500&&!menuOpen)hd.classList.add('hide');else if(dy<-6||y<500)hd.classList.remove('hide')};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -35,11 +35,22 @@ if(bg&&mm){
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open')){set(false);bg.focus()}});
 }
 
-/* reveal on scroll, and word-by-word headline reveals */
-const split=el=>{const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=D.createDocumentFragment();for(const t of c.textContent.split(/(\s+)/)){if(!t)continue;if(/^\s+$/.test(t)){f.append(' ');continue}const s=D.createElement('span');s.className='sw';const i=D.createElement('span');i.textContent=t;s.append(i);f.append(s)}c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'&&c.tagName!=='IMG')walk(c)}};walk(el)};
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px',threshold:.08});
-$$('[data-split]').forEach(el=>{split(el);const b=+(el.dataset.d||0);$$('.sw>span',el).forEach((s,i)=>s.style.transitionDelay=(b+i*.055)+'s');io.observe(el)});
-$$('.rv,.topline').forEach(el=>io.observe(el));
+/* headlines: find the natural line breaks, then let each line rise out of its own mask */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+const heads=$$('[data-split]').map(el=>({el,html:el.innerHTML,w:0}));
+const setLines=q=>{const el=q.el,was=el.classList.contains('in');el.classList.remove('kx');el.innerHTML='';const t=D.createElement('div');t.innerHTML=q.html;const words=t.textContent.trim().split(/\s+/);
+  const sp=words.map((w,i)=>{const s=D.createElement('span');s.textContent=w;if(i)el.append(' ');el.append(s);return s});
+  const L=[];let y=null;sp.forEach((s,i)=>{const top=s.offsetTop;if(y===null||Math.abs(top-y)>6){L.push([]);y=top}L[L.length-1].push(words[i])});
+  el.innerHTML='';L.forEach((l,i)=>{const d=D.createElement('span');d.className='kl';d.style.setProperty('--i',i);const u=D.createElement('span');u.textContent=l.join(' ');d.append(u);el.append(d);if(i<L.length-1)el.append(' ')});
+  el.classList.add('kx');if(was)el.classList.add('in');q.w=el.clientWidth};
+const ready=D.fonts?.ready||Promise.resolve();
+Promise.race([Promise.all([D.fonts?.load?.('400 40px "RH Display"'),ready]),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{heads.forEach(q=>{setLines(q);io.observe(q.el)})});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>heads.forEach(q=>{if(q.el.clientWidth!==q.w)setLines(q)}),160)});
+/* the studio photograph under a page title settles as you scroll past it */
+const pi=$('.ph-i img');if(pi&&!RM){const f=()=>{const r=pi.parentElement.getBoundingClientRect();if(r.bottom>0)pi.style.setProperty('--z',(1.1-.1*Math.min(1,Math.max(0,1-r.top/innerHeight))).toFixed(4))};addEventListener('scroll',f,{passive:true});f()}
+
+/* a link straight to a technology area opens it */
+const openHash=()=>{const d=location.hash&&D.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};openHash();addEventListener('hashchange',openHash);
 
 /* pressed state shows on touch screens (iOS needs a touch listener for :active) */
 D.addEventListener('touchstart',()=>{},{passive:true});

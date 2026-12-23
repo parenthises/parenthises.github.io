@@ -1,165 +1,56 @@
-/* Homepage only: the hands story in a black panel, the scroll-lit statement, the winding approach line,
-   the story carousel and the Vettora showcase */
+/* Homepage, plus the product stages shared with the Products page */
 
-/* ---------- hero: engraved hands on paper, an orange block and a compass circle, like an old printed plate ---------- */
-#hero{position:relative;height:300vh}
-.sst{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.sst::after{content:"";position:absolute;inset:68px var(--inset) var(--inset);border:1px solid var(--line-2);pointer-events:none;z-index:6}
-.hblk{position:absolute;z-index:1;left:var(--bx,55%);top:calc(68px + var(--inset));width:var(--bw,34vw);height:var(--bh,50%);background:var(--block);transform-origin:50% 0;will-change:transform}
-#sky,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#sky{z-index:2}#fx{z-index:4}
-.hand{position:absolute;left:0;top:0;z-index:3;max-width:none;pointer-events:none;user-select:none;will-change:transform;opacity:0;transition:opacity 1.4s var(--e)}
-.ready .hand{opacity:1}
-.ready #hero.s2 .hand{opacity:.13}
-.h-top{position:absolute;left:0;right:0;top:clamp(116px,16vh,160px);z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;transition:opacity .9s var(--e),transform 1.2s var(--e)}
-.h-top .hlogo{width:clamp(170px,18vw,260px);height:auto;margin-bottom:clamp(14px,2.4vh,24px)}
-.h-top h1{font-size:clamp(36px,4.5vw,74px);line-height:1.04;max-width:17ch;color:var(--ink)}
-#hero.s1 .h-top,#hero.s2 .h-top{opacity:0;transform:translateY(-40px);pointer-events:none}
-.ssd{position:absolute;z-index:5;top:21%;max-width:330px;opacity:0;transition:opacity .9s var(--e),transform 1.1s var(--e)}
-.ssd.l{left:calc(var(--gut) + 8px);transform:translateX(-40px)}.ssd.r{right:calc(var(--gut) + 8px);text-align:right;transform:translateX(40px)}
-.ssd .sn{display:block;font:500 15px/1 var(--f);color:var(--or-ink)}
-.ssd b{display:block;font:400 italic clamp(48px,5.8vw,98px)/.95 var(--c);margin:8px 0 14px;color:var(--ink)}.ssd p{margin:0;color:var(--ink-2);font-size:17px}
-#hero.s1 .ssd{opacity:1;transform:none}
-.sen{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,90px);padding:0 16px;pointer-events:none}
-.sen>img{height:min(50vh,440px);width:auto;flex:none;transition:transform 1.3s var(--e),opacity .8s}
-.sen .l{transform:translateX(-34vw);opacity:0}.sen .r{transform:translateX(34vw);opacity:0}
-.sen>div{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(120px,16vh,170px) 0 clamp(44px,7vh,84px);max-width:660px;opacity:0;transform:scale(.96);transition:opacity 1s var(--e) .2s,transform 1.2s var(--e) .2s}
-.sen p{font:400 clamp(26px,2.6vw,40px)/1.14 var(--s);color:var(--ink);margin:0;max-width:24ch}
-.sen .ctas{justify-content:center}
-#hero.s2 .sen .l,#hero.s2 .sen .r{transform:none;opacity:1}#hero.s2 .sen>div{opacity:1;transform:none}#hero.s2 .sen .ctas{pointer-events:auto}
-.sft{position:absolute;left:var(--inset);right:var(--inset);bottom:var(--inset);z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(20px,2.4vw,36px) clamp(20px,2.4vw,32px);transition:opacity .8s var(--e),transform 1s var(--e)}
-.sft p{margin:0;max-width:40ch;font-size:17px;line-height:1.45;color:var(--ink-2)}
-@media(min-width:781px){.sft{justify-content:center}.sft p{display:none}}
-.scr{display:flex;align-items:center;gap:14px;font:500 14px/1 var(--f);color:var(--ink-2)}
-.scr i{width:1px;height:46px;background:var(--line-2);position:relative;overflow:hidden}.scr i::after{content:"";position:absolute;left:0;top:0;width:1px;height:50%;background:var(--ink);animation:sl 1.9s var(--e) infinite}
-@keyframes sl{0%{transform:translateY(-100%)}100%{transform:translateY(220%)}}
-#hero.s1 .sft,#hero.s2 .sft{opacity:0;transform:translateY(30px);pointer-events:none}
-.js .fd{opacity:0;transform:translateY(18px);transition:opacity 1.2s var(--e) .5s,transform 1.2s var(--e) .5s}.ready .fd{opacity:1;transform:none}
-@media(max-width:780px){.sst::after{inset:62px var(--inset) var(--inset)}.hblk{top:calc(62px + var(--inset))}.h-top{top:96px}.ssd{max-width:230px;top:14%}.ssd.r{top:auto;bottom:9%}.sft{flex-direction:column;align-items:flex-start;gap:14px;padding-top:60px;background:linear-gradient(180deg,rgba(235,228,214,0),var(--bg) 40%)}.sen>img{position:absolute;top:21%;height:17vh;margin-top:0}.sen .l{left:22%}.sen .r{right:22%}.sen>div{width:100%;padding-top:110px}}
-@media(prefers-reduced-motion:reduce){#hero{height:100vh}}
+/* ---------- opening film: a rounded stage that grows to the edges, then floods with light into the first words ---------- */
+#film{position:relative;height:430vh}
+.fs{--m:1;--wh:0;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.fbox{position:absolute;overflow:hidden;background:var(--stage);left:calc(var(--in)*var(--m));right:calc(var(--in)*var(--m));bottom:calc(var(--in)*var(--m));top:calc(var(--hd)*var(--m));border-radius:calc(var(--rad)*var(--m))}
+.fbox canvas,.fposter,.fposter img{position:absolute;inset:0;width:100%;height:100%}
+.fposter img{object-fit:cover}
+.fbox::after{content:"";position:absolute;inset:0;background:#fff;opacity:var(--wh);pointer-events:none}
+.fttl{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:0 17vw;color:#fff;pointer-events:none}
+.fttl h1{font-size:clamp(34px,4.9vw,92px);line-height:1.06;letter-spacing:-.032em;max-width:15ch}
+.cue{position:absolute;z-index:2;left:clamp(20px,2vw,34px);right:clamp(20px,2vw,34px);bottom:clamp(18px,1.8vw,30px);display:flex;align-items:center;gap:18px;color:#c3c5cb;font:400 14.5px/1 var(--f)}
+.cue span{flex:1;height:1px;background:rgba(255,255,255,.18);overflow:hidden}.cue i{display:block;height:100%;background:var(--or);transform:scaleX(0);transform-origin:0 50%}
+.fsay{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,2.8vw,44px);padding:0 var(--gut);visibility:hidden;pointer-events:none}
+.fsay p{margin:0;word-spacing:.03em;font:400 clamp(29px,4.1vw,74px)/1.12 var(--d);letter-spacing:-.032em;max-width:23ch;text-wrap:pretty;opacity:0;transform:translateY(26px);transition:opacity .7s,transform 1s var(--e)}
+.fsay a:not(.bb){text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.13em;text-decoration-color:var(--or)}
+.fsay .ctas{opacity:0;transition:opacity .7s .2s}
+.fsay.on{visibility:visible;pointer-events:auto}.fsay.on p,.fsay.on .ctas{opacity:1;transform:none}
+@media(max-aspect-ratio:4/5){.fttl{align-items:end;place-items:end start;text-align:left;padding:0 22px 84px}.fttl h1{font-size:clamp(33px,9.4vw,64px);max-width:11ch}}
+@media(prefers-reduced-motion:reduce){#film{height:auto}.fs{position:relative;height:auto}.fbox{position:relative;inset:auto;margin:var(--hd) var(--in) 0;height:calc(100svh - var(--hd) - var(--in))}.fsay{position:static;visibility:visible;padding-top:90px;padding-bottom:40px}.fsay p,.fsay .ctas{opacity:1;transform:none}}
 
-/* ---------- section heads ---------- */
-.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(36px,4.6vw,64px)}
-.shd h2{margin-top:20px;max-width:15ch}
-.shd .lede{margin:18px 0 0}
+/* ---------- product stages ---------- */
+#products{padding-top:var(--in)}
+.pn{--sc:1;--dk:0;position:relative;margin:0 var(--in) var(--in);min-height:calc(100svh - 2*var(--in));border-radius:var(--rad);overflow:hidden;background:var(--stage);display:flex;align-items:flex-end;transform:scale(var(--sc));transform-origin:50% 0}
+.pn::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dk);pointer-events:none;z-index:4}
+.pn>canvas,.pn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pn-t{position:relative;z-index:2;padding:clamp(24px,3.4vw,60px);max-width:min(41%,620px)}
+.pn-t h2{font-size:clamp(42px,5.4vw,96px);letter-spacing:-.036em;line-height:1;margin:18px 0 18px}
+.pn-t .lede{margin:0 0 28px;color:#d5d7dc}
+.pn.wide .pn-t{max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(28px,5vw,96px);align-items:end}
+.pn.wide .pn-t h2{margin-bottom:0}.pn.wide .lede{margin-bottom:20px}
+.pn input[type=range]{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.pn.wide .pn-t{pointer-events:none}.pn.wide .pn-t a{pointer-events:auto}
+.vx-n{margin:18px 0 0;font-size:14.5px;line-height:1.5;color:#9a9da6;max-width:52ch}
+@media(min-width:900px) and (min-height:600px){.stack .pn{position:sticky;top:var(--in);height:calc(100svh - 2*var(--in))}.stack .pn:not(:last-child){margin-bottom:calc(55svh + 2*var(--in))}}
+@media(max-width:899px){.pn{min-height:0;flex-direction:column;align-items:stretch}.pn>canvas,.pn>img{position:relative;inset:auto;height:auto;aspect-ratio:1/1.02}.pn-t,.pn.wide .pn-t{max-width:none;display:block}.pn-t{padding-top:8px}.pn.wide{position:relative}.pn.wide .lede{margin-top:16px}.pn input[type=range]{height:min(100vw,62%);bottom:auto}}
 
-/* ---------- Vettora: the real app on drafting paper, with hand-written notes (Products page; the home card reuses the phone) ---------- */
-.vt2{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(28px,4.4vw,68px);border-radius:var(--rad);overflow:hidden;color:#1d1915;box-shadow:inset 0 0 0 1px var(--line);
-  background-color:var(--white);background-image:linear-gradient(rgba(60,80,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,80,120,.07) 1px,transparent 1px);background-size:26px 26px}
-.vt2 .lbl{color:#5a5047}
-.vt2 h2,.vt2 h3{font-family:var(--s);font-size:clamp(38px,4.4vw,68px);line-height:1;letter-spacing:-.01em;margin:18px 0 0;display:flex;align-items:center;gap:clamp(12px,1.2vw,18px)}
-.vt2 h2 img,.vt2 h3 img{width:clamp(44px,4.6vw,70px);height:auto;flex:none}
-.vtag{font:400 italic clamp(22px,2vw,30px)/1.15 var(--c);color:#2a4fc4;margin:14px 0 22px}
-.vtag span{font:400 16px/1 var(--f);font-style:normal;color:#6b6158;margin-left:8px}
-.vt2 .lede{color:#4a423b;margin:0 0 26px}
-.vlist{list-style:none;margin:0 0 30px;padding:0;border-top:1px solid rgba(29,25,21,.16)}
-.vlist li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:13px 0;border-bottom:1px solid rgba(29,25,21,.16);font-size:17.5px;line-height:1.45;color:#4a423b}
-.vlist li>span{font:400 14.5px/1.4 var(--c);letter-spacing:.2em;color:#2a4fc4}
-.vlist b{font-weight:500;color:#1d1915}
-.vfig{margin:0;position:relative}
-.vstage{position:relative;aspect-ratio:100/112;max-width:620px;margin:0 auto}
-.vblk{position:absolute;left:33%;top:8%;width:46%;height:88%;background:#3559d6;border-radius:2px}
-.vphone{position:absolute;left:27%;top:2%;width:46%;padding:6px;border-radius:34px;background:#0d0d10;box-shadow:inset 0 0 0 1px #2a2a30,0 1px 0 1px #050506,0 30px 50px -24px rgba(25,18,10,.55);transform:rotate(-2.2deg)}
-.vphone img{width:100%;height:auto;border-radius:28px}
-.vvex{position:absolute;left:3%;top:63%;width:27%;transform:rotate(-9deg);filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 14px rgba(40,30,20,.3))}
-.vlines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.vlines line{stroke:#1d1915;stroke-width:1;vector-effect:non-scaling-stroke}
-.vlines circle{fill:#1d1915}
-.vnote{position:absolute;width:21%;font:400 italic clamp(13px,1.15vw,17px)/1.2 var(--c);color:#1d1915}
-.vnote.l{left:0;text-align:right}.vnote.r{left:80%}
-.vfig figcaption{margin-top:14px;text-align:center;font-size:13.5px;color:#7a7067}
-.js .vnote,.js .vlines{opacity:0;transition:opacity 1s var(--e) .5s}.js .rv.in .vnote,.js .rv.in .vlines{opacity:1}
-@media(max-width:980px){.vt2{grid-template-columns:1fr}}
-@media(max-width:640px){.vnote,.vlines{display:none}.vphone{left:22%;width:56%}.vblk{left:30%;width:52%}.vstage{aspect-ratio:100/125}.vvex{left:0;width:30%}}
+/* ---------- how the products behave ---------- */
+.beh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px);margin-top:clamp(40px,5vw,88px)}
+.beh>div{border-top:1px solid var(--line);padding-top:22px}.beh h3{font-size:clamp(20px,1.6vw,27px);margin-bottom:10px}.beh p{margin:0;color:var(--ink-2)}
+@media(max-width:899px){.beh{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- learn more: tall cut-paper illustrations (after Anthropic) ---------- */
-.lm-h{font:400 28px/1 var(--s);padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 clamp(28px,3vw,40px)}
-.lm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-.lmc{display:flex;flex-direction:column;gap:16px}
-.lmc-k{display:flex;align-items:center;gap:14px;font:400 23px/1.1 var(--c);color:var(--ink-2);transition:color .3s}
+/* ---------- news and further reading ---------- */
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,3.2vw,52px)}
+.nw{padding:0 var(--in)}
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--in);padding:0 var(--in)}
+.ex a{position:relative;border-radius:var(--rad);overflow:hidden;background:var(--stage);color:#fff;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,1.7vw,30px)}
+.ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50%) 50%;transition:scale 1.6s var(--e)}
+.ex a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(5,5,6,.86))}
+.ex a:hover img{scale:1.05}
+.ex b,.ex span{position:relative;z-index:2}.ex b{font:400 clamp(22px,1.9vw,34px)/1.1 var(--d);letter-spacing:-.022em}.ex span{margin-top:8px;font-size:15.5px;line-height:1.45;color:#c3c5cb}
+@media(max-width:1000px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ex span{display:none}}
 
-.lmc-im{aspect-ratio:4/5;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-.lmc-im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e),filter .6s}
-.lmc:hover .lmc-im img{transform:scale(1.04)}
-.lmc:hover .lmc-k{color:var(--ink)}
-.lmc-t{font-size:17px;line-height:1.45;color:var(--ink-2);max-width:30ch}
-@media(max-width:980px){.lm{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.lm{gap:26px 12px}.lmc{gap:10px}.lmc-k{font-size:20px}.lmc-t{font-size:15px}}
-
-/* ---------- story carousel (after Launchreel) ---------- */
-.car{position:relative}
-.trk{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);padding:4px var(--gut) 8px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
-.trk::-webkit-scrollbar{display:none}
-.trk.drag{cursor:grabbing;scroll-snap-type:none}.trk.drag a{pointer-events:none}
-.trk .mc{flex:0 0 clamp(290px,40vw,600px);scroll-snap-align:start}
-.trk .mc.end{justify-content:center}
-.trk .mc.end .mc-im{display:grid;place-items:center;background:var(--night);color:#f4efe9}
-.trk .mc.end .mc-im span{font:400 italic clamp(34px,3.4vw,52px)/1 var(--s);text-align:center;padding:0 24px}
-.car-ft{display:flex;align-items:center;gap:18px;margin-top:clamp(26px,3vw,40px)}
-.prog{flex:1;height:2px;border-radius:2px;background:var(--line-2);overflow:hidden}.prog i{display:block;height:100%;width:30%;border-radius:3px;background:var(--ink);transform-origin:left;transition:transform .2s linear}
-
-/* arrow buttons at the two ends of the carousel: small see-through "liquid glass" circles.
-   Frosted fill that lets the picture show through, a bright rim, a soft shadow and a springy press. */
-.car{--cw:clamp(290px,40vw,600px)}
-.arw{position:absolute;z-index:3;top:calc(4px + var(--cw) * .3125);width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.22));
-  -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(33,26,21,.08),inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 1px rgba(33,26,21,.08),0 2px 6px rgba(33,26,21,.1),0 10px 22px -10px rgba(33,26,21,.35);
-  transition:scale .45s cubic-bezier(.34,1.8,.5,1),background .3s,opacity .3s}
-.arw.l{left:max(calc(var(--gut) - 22px),8px)}.arw.r{right:max(calc(var(--gut) - 22px),8px)}
-.arw span{display:grid;place-items:center}
-.arw svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.arw:hover{scale:1.08;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35))}
-.arw:active{scale:.9;transition-duration:.12s}
-.arw:focus{outline:none}.arw:focus-visible{outline:2px solid var(--block);outline-offset:3px}
-.arw[disabled]{opacity:0;pointer-events:none;scale:.8}
-@media(max-width:640px){.arw{width:38px;height:38px;margin-top:-19px}.arw.l{left:6px}.arw.r{right:6px}.arw svg{width:16px;height:16px}}
-
-/* Products on the home page: Vettora as the featured card on drafting paper, VisionX AI beside it on ink */
-.feat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(12px,1.4vw,20px)}
-.fv{display:grid;grid-template-columns:minmax(312px,1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,2.6vw,40px);padding:clamp(26px,3.4vw,52px);border-radius:var(--rad);overflow:hidden;color:#1d1915;box-shadow:inset 0 0 0 1px var(--line);
-  background-color:var(--white);background-image:linear-gradient(rgba(60,80,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,80,120,.07) 1px,transparent 1px);background-size:26px 26px}
-.fv .st{color:#4b4038}
-.fv h3{font:400 clamp(36px,3.6vw,56px)/1 var(--s);letter-spacing:-.01em;margin:20px 0 16px;display:flex;align-items:center;gap:clamp(10px,1vw,16px)}
-.fv h3 img{width:clamp(40px,3.8vw,60px);height:auto;flex:none}
-.fv p{margin:0 0 28px;color:#4a423b;font-size:clamp(17px,1.35vw,19px);line-height:1.5;max-width:30ch}
-.fv-im{margin:0}
-.fv .vstage{max-width:440px}
-.fx{display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,44px);border-radius:var(--rad);background:var(--night);color:#f4efe9;--ink:#f4efe9;--ink-2:#c7bfb8;--dim:#978b7e;box-shadow:0 0 0 1px rgba(0,0,0,.4);transition:transform .6s var(--e)}
-.fx h3{margin:auto 0 0;color:#f4efe9}
-.fx p{margin:0;color:#c7bfb8;max-width:34ch}
-.fx .more{color:#f4efe9;margin-top:8px}
-.fx:hover{transform:translateY(-3px)}
-@media(max-width:1100px){.feat{grid-template-columns:1fr}.fx{min-height:300px}}
-@media(max-width:700px){.fv{grid-template-columns:1fr}.fv .vstage{max-width:340px}}
-
-/* One line of mission, with the way into the About page */
-.mis{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:22px clamp(28px,5vw,80px);padding-top:clamp(36px,4.4vw,64px);border-top:1px solid var(--line)}
-.mis h2.st{margin:0;align-self:start;padding-top:12px}
-.mis p{font:400 clamp(28px,3.2vw,48px)/1.12 var(--s);letter-spacing:-.005em;margin:0 0 26px;max-width:22ch;text-wrap:pretty}
-@media(max-width:899px){.mis{grid-template-columns:1fr}.mis h2.st{padding-top:0}}
-
-/* tighter rhythm between the home sections */
-#products{padding-top:clamp(36px,4vw,64px)}
-#mission{padding-bottom:clamp(70px,8vw,120px)}
-.fv .ctas{flex-wrap:nowrap}
-@media(max-width:380px){.fv .ctas{flex-wrap:wrap}}
-
-/* HELIOX on the home page: a deep purple card (the colour of its icon), stacked above VisionX AI */
-.fcol{display:grid;grid-template-rows:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
-.fcol .fx{min-height:0}
-.fh{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.6vw,38px);border-radius:var(--rad);background:#2a1f3a;color:#f4efe9;--ink:#f4efe9;--ink-2:#d6cde2;--dim:#a99bbd;box-shadow:0 0 0 1px rgba(0,0,0,.35);transition:transform .6s var(--e)}
-.fh h3{display:flex;align-items:center;gap:12px;margin:auto 0 0;color:#f4efe9}
-.fh h3 img{width:40px;height:40px;border-radius:10px}
-.fh p{margin:0;color:#d6cde2;max-width:36ch}
-.fh .more{color:#f4efe9;margin-top:6px}
-.fh:hover{transform:translateY(-3px)}
-@media(max-width:1100px){.fcol{grid-template-rows:none;grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.fcol{grid-template-columns:1fr}}
-
-/* HELIOX on the Products page: its poster beside the words */
-.hx-card{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.4vw,72px);align-items:center;border-top:3px double var(--ink);padding-top:clamp(32px,4vw,56px)}
-.hx-card figure{margin:0}
-.hx-card figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 24px 60px -30px rgba(30,15,45,.7)}
-.hx-tag{display:flex;align-items:center;gap:12px;margin:0}
-.hx-tag img{width:44px;height:44px;border-radius:11px}
-@media(max-width:1000px){.hx-card{grid-template-columns:1fr}}
+/* ---------- Products page ---------- */
+.pn .kv{margin-top:34px}.pn-t .tagl{font:400 clamp(18px,1.4vw,23px)/1.3 var(--d);margin:0 0 16px;color:#fff}

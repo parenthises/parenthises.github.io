@@ -1,92 +1,45 @@
-/* Homepage motion: the hands story and the news carousel */
+/* Homepage: the opening film, the three product stages and the VisionX comparison */
 {
-const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const cl=(v,a,b)=>v<a?a:v>b?b:v,lr=(a,b,t)=>a+(b-a)*t,ez=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2,sm=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)};
-const DPR=Math.min(window.devicePixelRatio||1,1.75);
-let W=innerWidth,H=innerHeight;
-const P={x:W*.5,y:H*.5},M={x:0,y:0};
-addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY},{passive:true});
+const D=document,$=s=>D.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a,b)=>v<a?a:v>b?b:v,sm=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)},lr=(a,b,t)=>a+(b-a)*t;
+let W=innerWidth,H=innerHeight;const port=matchMedia('(max-aspect-ratio: 4/5)').matches;
 
-/* reveal the hands once the images are ready */
-const hh=$('#hh'),hr=$('#hr');
-Promise.all([hh,hr].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>D.body.classList.add('ready'));
-setTimeout(()=>D.body.classList.add('ready'),2500);
+/* ---------- opening film ---------- */
+const film=$('#film'),stage=$('.fs'),fcv=$('#fcv'),ttl=$('#ft-h'),cue=$('.cue'),bar=$('.cue i'),say=$('.fsay'),poster=$('.fposter');
+const F=RM?null:new Film(fcv,port?fcv.dataset.port:fcv.dataset.land,port?+fcv.dataset.np:+fcv.dataset.nl,{keep:port?18:26,y:port?.35:.5});
+const filmFrame=()=>{const r=film.getBoundingClientRect(),p=cl(-r.top/Math.max(1,r.height-H),0,1),q=cl(p/.8,0,1);
+  F.seek(q);if(F.last>.3)poster.style.visibility='hidden';else poster.style.visibility='';
+  const o=1-sm(.03,.17,p);ttl.style.opacity=o;ttl.style.transform=`translateY(${(1-o)*-28}px)`;ttl.style.visibility=o<.01?'hidden':'';cue.style.opacity=1-sm(0,.06,p);bar.style.transform=`scaleX(${p})`;
+  const m=1-sm(.0,.1,p);stage.style.setProperty('--m',m.toFixed(3));
+  const wh=sm(.76,.82,p);stage.style.setProperty('--wh',wh.toFixed(3));say.classList.toggle('on',p>.8)};
 
-/* ---------- hero: engraved hands, a growing orange block, a compass circle drawn in ink ---------- */
-const hero=$('#hero'),sky=$('#sky'),fx=$('#fx'),sx=sky.getContext('2d'),fxx=fx.getContext('2d'),sst=$('.sst'),blk=$('#hblk');
-const HT=[913,446],RT=[104,397],IS=1024,INK='33,26,21';
-let HD=0,mob=false,state=-1,RR=0;
-function heroSize(){
-  mob=W<760;HD=mob?W*1.45:Math.max(W*.6,720);
-  for(const im of[hh,hr]){im.style.width=HD+'px';im.style.height=HD+'px'}
-  hh.style.transformOrigin=`${HT[0]/IS*100}% ${HT[1]/IS*100}%`;hr.style.transformOrigin=`${RT[0]/IS*100}% ${RT[1]/IS*100}%`;
-  for(const c of[sky,fx]){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR)}
-  RR=Math.min(W,H)*(mob?.3:.2);
-}
-const sparks=[];let flashed=false;
-function heroFrame(t,p){
-  const a=ez(cl(p/.62,0,1)),touch=sm(.5,.62,p),flash=sm(.58,.64,p)*(1-sm(.7,.9,p));
-  const gap=lr(mob?W*.22:W*.27,mob?W*.008:W*.006,a),rot=mob?-34:0,sc=1+.04*a;
-  const fl=RM?0:Math.sin(t*.0009)*5,mx=RM?0:M.x,my=RM?0:M.y;
-  const cx=W/2,cy=(mob?H*.57:H*.62)-sm(.6,.8,p)*H*(mob?.02:.06),s=HD/IS;
-  hh.style.transform=`translate3d(${cx-gap/2-HT[0]*s-mx*14}px,${cy-HT[1]*s+fl-my*10}px,0) rotate(${rot}deg) scale(${sc})`;
-  hr.style.transform=`translate3d(${cx+gap/2-RT[0]*s+mx*14}px,${cy-RT[1]*s-fl*.8+my*10}px,0) rotate(${rot}deg) scale(${sc})`;
-  /* the orange block: its lower-left corner waits just below the meeting point */
-  const top=(mob?62:68)+(W<760?8:Math.min(16,W*.011)),bx=cx-(mob?W*.08:W*.045),bh=Math.max(40,cy+(mob?H*.08:H*.1)-top);
-  sst.style.setProperty('--bx',bx+'px');sst.style.setProperty('--bh',bh+'px');sst.style.setProperty('--bw',Math.min(W-bx-(W<760?8:16),mob?W*.6:W*.34)+'px');
-  const fade=1-sm(.64,.76,p);blk.style.transform=`scaleY(${a.toFixed(4)})`;blk.style.opacity=fade.toFixed(3);
-  /* compass: a thin ink circle that draws itself around the meeting point, with ticks and cross lines */
-  const k=DPR,ty=cy+fl*.1;sx.clearRect(0,0,sky.width,sky.height);sx.lineCap='round';sx.globalAlpha=fade;
-  const r=RR*(1+sm(.62,1,p)*.35),sweep=Math.PI*2*cl(a*1.05,0,1),st0=-Math.PI*.62+t*.00004;
-  sx.strokeStyle=`rgba(${INK},.85)`;sx.lineWidth=1.3*k;sx.beginPath();sx.arc(cx*k,ty*k,r*k,st0,st0+sweep);sx.stroke();
-  sx.strokeStyle=`rgba(${INK},.45)`;sx.lineWidth=1*k;sx.setLineDash([3*k,6*k]);sx.beginPath();sx.arc(cx*k,ty*k,r*.62*k,0,Math.PI*2*cl(a*1.3,0,1));sx.stroke();sx.setLineDash([]);
-  const nT=72;for(let i=0;i<nT;i++){const an=st0+i/nT*Math.PI*2;if(an-st0>sweep)break;const L=(i%6===0?10:4)*k;sx.strokeStyle=`rgba(${INK},${i%6===0?.75:.4})`;sx.beginPath();sx.moveTo(cx*k+Math.cos(an)*r*k,ty*k+Math.sin(an)*r*k);sx.lineTo(cx*k+Math.cos(an)*(r*k+L),ty*k+Math.sin(an)*(r*k+L));sx.stroke()}
-  sx.strokeStyle=`rgba(${INK},${.25*a})`;sx.lineWidth=1*k;sx.beginPath();sx.moveTo((cx-r*1.25)*k,ty*k);sx.lineTo((cx+r*1.25)*k,ty*k);sx.moveTo(cx*k,(ty-r*1.25)*k);sx.lineTo(cx*k,(ty+r*1.25)*k);sx.stroke();
-  /* at the touch: engraved rays and a small orange dot */
-  if(touch>0){const nR=40,len=(18+70*touch+120*flash)*(mob?.75:1);sx.strokeStyle=`rgba(${INK},${.7*touch})`;sx.lineWidth=1.1*k;sx.beginPath();
-    for(let i=0;i<nR;i++){const an=i/nR*Math.PI*2+t*.0002,r0=(10+6*Math.sin(i*1.7))*k,r1=r0+len*k*(i%2?.62:1);sx.moveTo(cx*k+Math.cos(an)*r0,ty*k+Math.sin(an)*r0);sx.lineTo(cx*k+Math.cos(an)*r1,ty*k+Math.sin(an)*r1)}sx.stroke();
-    sx.fillStyle=`rgba(232,137,45,${touch})`;sx.beginPath();sx.arc(cx*k,ty*k,(5+3*flash)*k,0,Math.PI*2);sx.fill()}
-  sx.globalAlpha=1;
-  /* sparks: short ink strokes thrown out at the moment of contact */
-  fxx.clearRect(0,0,fx.width,fx.height);
-  if(p>.58&&!flashed&&!RM){flashed=true;for(let i=0;i<60;i++){const an=Math.random()*6.283,v=1.5+Math.random()*4.5;sparks.push({x:cx,y:ty,vx:Math.cos(an)*v,vy:Math.sin(an)*v-.8,l:1})}}
-  if(p<.5)flashed=false;
-  fxx.lineWidth=1.2*k;fxx.lineCap='round';
-  for(let i=sparks.length-1;i>=0;i--){const q=sparks[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.035;q.vx*=.985;q.l-=.013;if(q.l<=0){sparks.splice(i,1);continue}
-    fxx.strokeStyle=i%4?`rgba(${INK},${q.l*.8})`:`rgba(232,137,45,${q.l})`;fxx.beginPath();fxx.moveTo(q.x*k,q.y*k);fxx.lineTo((q.x-q.vx*2.2)*k,(q.y-q.vy*2.2)*k);fxx.stroke()}
-  const st=p<.18?0:p<.6?1:2;if(st!==state){hero.classList.remove('s0','s1','s2');hero.classList.add('s'+st);state=st}
-}
+/* ---------- product stages ---------- */
+const st=[...D.querySelectorAll('.pn')],box=$('#products');
+const seqs=RM?[]:[...D.querySelectorAll('.pn canvas[data-first]')].map(c=>({el:c.closest('.pn'),f:new Film(c,c.dataset.first,+c.dataset.n,{x:port?+(c.dataset.px||.5):.5,y:.5,keep:18})}));
+/* motion turned off: show the finished picture instead of the sequence */
+if(RM)D.querySelectorAll('.pn canvas[data-first]').forEach(c=>{const f=new Film(c,c.dataset.first,+c.dataset.n,{x:port?+(c.dataset.px||.5):.5}),i=f.n-1,im=new Image();im.onload=()=>f.put(im);im.src=f.url(i)});
+const sticky=()=>getComputedStyle(st[0]).position==='sticky';let S=sticky();
+const stages=()=>{const bt=box.getBoundingClientRect().top,step=H*1.55;st.forEach((el,i)=>{const e=S?1-(bt+i*step)/H:1-el.getBoundingClientRect().top/H; /* 0 entering, 1 in place */
+    if(e<-.6||e>3)return;const q=seqs.find(s=>s.el===el);if(q){q.f.load();q.f.seek(S?sm(.25,1.45,e):sm(.1,.95,e))}
+    if(S&&i<st.length-1){const c=sm(1.55,2.5,e);el.style.setProperty('--sc',(1-c*.06).toFixed(4));el.style.setProperty('--dk',(c*.55).toFixed(3))}})};
 
-/* ---------- story carousel: buttons, drag and a progress bar ---------- */
-const trk=$('#trk'),prog=$('#prog');
-if(trk){
-  const step=()=>{const c=trk.querySelector('.mc');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(trk).columnGap||24):400};
-  
-  const arws=$$('[data-car]');
-  const pu=()=>{const m=trk.scrollWidth-trk.clientWidth,f=trk.clientWidth/trk.scrollWidth;prog.style.width=(f*100)+'%';prog.style.transform=`translateX(${m>0?trk.scrollLeft/m*(1/f-1)*100:0}%)`;
-    arws.forEach(b=>{const end=+b.dataset.car<0?trk.scrollLeft<=2:trk.scrollLeft>=m-2;b.disabled=end})};
-  arws.forEach(b=>b.addEventListener('click',()=>trk.scrollBy({left:step()*+b.dataset.car,behavior:RM?'auto':'smooth'})));
-  trk.addEventListener('scroll',pu,{passive:true});addEventListener('resize',pu);pu();
-  if(FINE){let down=false,sx0=0,sl0=0,moved=0;
-    trk.addEventListener('pointerdown',e=>{if(e.button!==0)return;down=true;moved=0;sx0=e.clientX;sl0=trk.scrollLeft});
-    addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx0;if(Math.abs(d)>4){moved=1;trk.classList.add('drag')}trk.scrollLeft=sl0-d});
-    addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){const s=step(),i=Math.round(trk.scrollLeft/s);trk.classList.remove('drag');trk.scrollTo({left:i*s,behavior:'smooth'})}else trk.classList.remove('drag')});
-    trk.addEventListener('click',e=>{if(moved){e.preventDefault();moved=0}},true);
-  }
-  trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();trk.scrollBy({left:step()*(e.key==='ArrowRight'?1:-1),behavior:RM?'auto':'smooth'})}});
-}
+/* VisionX: one of our own pictures, and the fine noise left when the smooth part is taken away. Computed here, in the page. */
+const vc=$('#vxc'),vr=$('#vxr'),vx=vc.getContext('2d');let pic=null,noi=null,cur=.5,user=false,last=-1;
+vr.addEventListener('input',()=>{user=true});
+const vsize=()=>{const d=Math.min(devicePixelRatio||1,1.6);vc.width=Math.round(vc.clientWidth*d);vc.height=Math.round(vc.clientHeight*d);last=-1};
+const initVX=async()=>{pic=new Image();pic.src=vc.dataset.src;await pic.decode();const w=pic.naturalWidth,h=pic.naturalHeight,n=D.createElement('canvas');n.width=w;n.height=h;const c=n.getContext('2d',{willReadFrequently:true});c.drawImage(pic,0,0);
+  try{const A=c.getImageData(0,0,w,h),s=A.data,L=new Float32Array(w*h);for(let i=0;i<L.length;i++)L[i]=s[i*4]*.3+s[i*4+1]*.59+s[i*4+2]*.11;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0,k=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<w&&Y<h){m+=L[Y*w+X];k++}}const v=Math.min(1,Math.abs(L[y*w+x]-m/k)*.16),o=(y*w+x)*4;s[o]=225*v;s[o+1]=230*v;s[o+2]=240*v;s[o+3]=255}c.putImageData(A,0,0);noi=n}catch(e){}
+  vsize()};
+const vxDraw=t=>{if(!pic||!vc.width)return;const tg=user?vr.value/100:RM?.55:.56+.2*Math.sin(t*.00055);cur=lr(cur,tg,user?.3:1);if(Math.abs(cur-last)<.0003)return;last=cur;const w=vc.width,h=vc.height,s=Math.max(w/pic.naturalWidth,h/pic.naturalHeight)*1.02,iw=pic.naturalWidth*s,ih=pic.naturalHeight*s,x=(w-iw)/2,y=(h-ih)*.3,c=cur*w;
+  vx.drawImage(pic,x,y,iw,ih);if(noi){vx.save();vx.beginPath();vx.rect(c,0,w-c,h);vx.clip();vx.drawImage(noi,x,y,iw,ih);vx.restore()}
+  const g=vx.createLinearGradient(0,h*.34,0,h);g.addColorStop(0,'rgba(5,5,6,0)');g.addColorStop(.42,'rgba(5,5,6,.8)');g.addColorStop(1,'rgba(5,5,6,.97)');vx.fillStyle=g;vx.fillRect(0,0,w,h);
+  const l=vx.createLinearGradient(0,0,0,h*.62);l.addColorStop(0,'rgba(255,255,255,.9)');l.addColorStop(.7,'rgba(255,255,255,.9)');l.addColorStop(1,'rgba(255,255,255,0)');vx.fillStyle=l;const u=Math.max(1,h/700);vx.fillRect(c-u*.75,0,u*1.5,h*.62);
+  const r=h*.026;vx.fillStyle='#fff';vx.beginPath();vx.arc(c,h*.36,r,0,7);vx.fill();vx.strokeStyle='#0a0a0b';vx.lineWidth=u*1.6;vx.lineCap='round';vx.lineJoin='round';vx.beginPath();for(const k of[-1,1]){vx.moveTo(c+k*r*.28,h*.36-r*.3);vx.lineTo(c+k*r*.56,h*.36);vx.lineTo(c+k*r*.28,h*.36+r*.3)}vx.stroke()};
 
-/* ---------- loop ---------- */
-const vis={hero:true};
-const vo=new IntersectionObserver(es=>{for(const e of es)if(e.target.id)vis[e.target.id]=e.isIntersecting},{rootMargin:'160px 0px'});
-vo.observe(hero);
-heroSize();
-function loop(t){
-  M.x=lr(M.x,P.x/W-.5,.06);M.y=lr(M.y,P.y/H-.5,.06);
-  if(vis.hero){const r=hero.getBoundingClientRect(),p=RM?.66:cl(-r.top/Math.max(1,r.height-H),0,1);heroFrame(t,p)}
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{W=innerWidth;H=innerHeight;heroSize()},150)});
+/* ---------- run ---------- */
+const on={};const io=new IntersectionObserver(es=>{for(const e of es)on[e.target.id]=e.isIntersecting},{rootMargin:'60% 0px'});io.observe(box);if(!RM)io.observe(film);
+initVX().then(()=>{if(RM)vxDraw(0)}).catch(()=>{});
+if(!RM){F.load();const loop=t=>{if(on.film)filmFrame();if(on.products){stages();vxDraw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+let rt=0,lw=W;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lw&&W<760)return;lw=W=innerWidth;H=innerHeight;S=sticky();vsize();if(RM)vxDraw(0)},140)});
 }
