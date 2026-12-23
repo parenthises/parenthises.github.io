@@ -47,6 +47,10 @@ const ready=D.fonts?.ready||Promise.resolve();
 Promise.race([Promise.all([D.fonts?.load?.('400 40px "RH Display"'),ready]),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{heads.forEach(q=>{setLines(q);io.observe(q.el)})});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>heads.forEach(q=>{if(q.el.clientWidth!==q.w)setLines(q)}),160)});
 /* the studio photograph under a page title settles as you scroll past it */
+/* screen recording: plays while it is on screen; the visitor can stop it, and it waits for them when motion is turned off */
+D.querySelectorAll('.rec video').forEach(v=>{const b=v.parentElement.querySelector('.rec-b');let hold=RM;const lab=()=>{b.textContent=v.paused?'Play':'Pause'};
+  v.addEventListener('play',lab);v.addEventListener('pause',lab);b.addEventListener('click',()=>{hold=!v.paused;if(v.paused)v.play().catch(()=>{});else v.pause()});
+  new IntersectionObserver(es=>{const on=es[es.length-1].isIntersecting;if(on&&!hold)v.play().catch(()=>{});else if(!on)v.pause()},{threshold:.3}).observe(v)});
 const pi=$('.ph-i img');if(pi&&!RM){const f=()=>{const r=pi.parentElement.getBoundingClientRect();if(r.bottom>0)pi.style.setProperty('--z',(1.1-.1*Math.min(1,Math.max(0,1-r.top/innerHeight))).toFixed(4))};addEventListener('scroll',f,{passive:true});f()}
 
 /* a link straight to a technology area opens it */

@@ -259,3 +259,14 @@ p{margin:0 0 1em}
 .sp-slot>img{display:none}.sp-slot p{margin:0}.sp-big{font:400 clamp(28px,3.4vw,58px)/1.05 var(--d);letter-spacing:-.03em}.sp-slot .muted{margin-top:14px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.kx:not(.in) .kl>span{transform:none}}
+
+/* ---------- a real screen recording of HELIOX ---------- */
+.app{background:radial-gradient(58% 84% at 74% 62%,#2a1a0a 0,#0f0a06 46%,var(--stage) 78%)}
+.rec{margin:0;position:relative;z-index:1}
+.rec video{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:clamp(7px,.8vw,14px);background:#f3f4f6;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 34px 80px -24px rgba(0,0,0,.8)}
+.rec figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:12px;font:400 14px/1.45 var(--f);color:#a3a6ae}
+.rec-b{flex:none;padding:4px 0;border:0;background:none;color:#fff;font:500 14px/1.45 var(--f);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4);cursor:pointer}
+.rec-b:hover{text-decoration-color:currentColor}
+.ph-i.app{aspect-ratio:auto;display:grid;justify-items:center;padding:clamp(16px,3vw,52px) clamp(14px,3vw,52px) clamp(14px,1.6vw,26px);background:radial-gradient(60% 90% at 50% 62%,#2a1a0a 0,#0f0a06 50%,var(--stage) 84%)}
+.ph-i.app .rec{width:min(100%,1240px,max(300px,(100svh - 150px)*1.6))}
+@media(max-width:899px){.ph-i.app .rec{width:100%}}
